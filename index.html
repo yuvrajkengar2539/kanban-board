@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <header>
+
+        <div class="logo">
+            <h1>TaskBoard</h1>
+        </div>
+
+        <div class="add-task">
+
+            <form action="" id="taskForm">
+
+                <input type="text" id="taskTitle" placeholder="Enter task name">
+
+                
+                <input type="date" name="dueDate" id="dueDate" placeholder="Enter Due date">
+
+                <select id="priority">
+                    <option value="low">Low priority</option>
+                    <option value="medium">Medium priority</option>
+                    <option value="high">High priority</option>
+                </select>
+
+                <button type="submit">Add Task</button>
+
+            </form>
+        </div>
+
+    </header>
+
+
+
+
+    <main class="board">
+
+        <section class="todo" id="todo">
+            <h1>To Do (<span id="todoCount">0</span>)</h1>
+
+            <div class="task-list">
+                <!-- Task cards will be created here -->
+            </div>
+        </section>
+
+
+        <section class="in-progress" id="in-progress">
+            <h1>In Progress (<span id="progressCount">0</span>)</h1>
+
+            <div class="task-list">
+                <!-- Task cards will be created here -->
+            </div>
+
+        </section>
+
+
+        <section class="done" id="done">
+            <h1>Done (<span id="doneCount">0</span>)</h1>
+
+            <div class="task-list">
+                <!-- Task cards will be created here -->
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
