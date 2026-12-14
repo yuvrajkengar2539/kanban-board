@@ -17,36 +17,52 @@
 <body>
     <header>
 
-        <div class="logo">
-            <h1>TaskBoard</h1>
-        </div>
+        <div class="topbar">
 
-        <div class="add-task">
+            <div class="logo">
+                <img src="todo.jpg" alt="icon" class="logo-todo">
+                <h1>TaskBoard</h1>
+            </div>
 
-            <form action="" id="taskForm">
 
-                <input type="text" id="taskTitle" placeholder="Enter task name">
+            <div class="toolbar">
 
-                
-                <input type="date" name="dueDate" id="dueDate" placeholder="Enter Due date">
+                <div class="search-section">
+                    <input type="text" id="searchInput" placeholder="Search tasks...">
+                </div>
 
-                <select id="priority">
-                    <option value="low">Low priority</option>
-                    <option value="medium">Medium priority</option>
-                    <option value="high">High priority</option>
-                </select>
+                <div class="import-section">
+                    <button type="button" id="importTasks">Import Sample Tasks</button>
+                    <p id="importMessage"></p>
+                </div>
 
-                <button type="submit">Add Task</button>
+            </div>
+            </div>
 
-            </form>
-        </div>
 
+            <div class="add-task">
+                <form action="" id="taskForm">
+
+                    <input type="text" id="taskTitle" placeholder="Enter task name">
+                    <input type="date" name="dueDate" id="dueDate" placeholder="Enter Due date">
+
+                    <select id="priority">
+                        <option value="low">Low priority</option>
+                        <option value="medium">Medium priority</option>
+                        <option value="high">High priority</option>
+                    </select>
+
+                    <button type="submit">Add Task</button>
+                </form>
+            </div>
+        
     </header>
 
 
 
 
     <main class="board">
+
 
         <section class="todo" id="todo">
             <h1>To Do (<span id="todoCount">0</span>)</h1>

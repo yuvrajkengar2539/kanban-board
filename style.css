@@ -1,17 +1,33 @@
+/* ========== 1. VARIABLES ========== */
 
 :root {
-    --priority-high: #ff5d5d;
-    --priority-medium: #f59e0b;
-    --priority-low: #22c55e;
+    --priority-high: #dc2626;
+    --priority-medium: #b45309;
+    --priority-low: #15803d;
+
+    --priority-high-bg: #fee2e2;
+    --priority-medium-bg: #fef3c7;
+    --priority-low-bg: #dcfce7;
 
     --bg-page: #f4f5f7;
     --bg-column: #ebecf0;
     --bg-card: #ffffff;
 
+    --text: #353a44;
+    --text-muted: #6b7280;
+
     --primary: #5145cd;
     --move-right: #0d9488;
     --move-left: #64748b;
     --delete: #e5484d;
+
+    --radius: 8px;
+}
+
+/* ========== 2. GENERAL ========== */
+
+* {
+    box-sizing: border-box;
 }
 
 body {
@@ -21,64 +37,42 @@ body {
     background-color: var(--bg-page);
 }
 
-header {
-    background: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 25px;
-    flex-wrap: wrap;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-}
+/* ========== 3. FORM FIELDS ========== */
 
-.logo {
-    color: var(--primary);
-}
-
-form {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-form input, form select {
-    padding: 8px;
+input,
+select {
+    height: 42px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
     border: 1px solid #ccc;
-    border-radius: 5px;
-    margin: 5px;
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-form input {
-    min-width: 220px;
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(81, 69, 205, 0.12);
 }
+
+/* ========== 4. BUTTONS ========== */
 
 button {
-    padding: 9px 14px;
+    height: 42px;
+    margin: 0;
+    padding: 0 16px;
     border: none;
-    border-radius: 6px;
-    color: white;
+    border-radius: var(--radius);
+    font: inherit;
+    font-size: 14px;
     font-weight: 600;
+    color: white;
     cursor: pointer;
-    margin: 5px;
     transition: all 0.2s ease;
-}
-
-form button {
-    background: var(--primary);
-}
-
-.leftButton {
-    background: var(--move-left);
-    
-}
-
-.rightButton {
-    background: var(--move-right);
-}
-
-.deleteButton {
-    background: var(--delete);
 }
 
 button:hover:not(:disabled) {
@@ -91,28 +85,106 @@ button:disabled {
     cursor: not-allowed;
 }
 
-.priority-high,
-.priority-medium,
-.priority-low {
-    padding: 5px 10px;
-    border-radius: 5px;
-    color: white;
+/* ========== 5. HEADER ========== */
+
+header {
+    background: white;
+    padding: 15px 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary);
+}
+
+.logo img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.logo h1 {
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.search-section {
+    display: flex;
+    align-items: center;
+}
+
+#searchInput {
+    width: 250px;
+}
+
+.import-section {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#importTasks {
+    background: #fff;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+#importTasks:hover:not(:disabled) {
+    background: #f0efff;
+}
+
+#importMessage {
+    margin: 0;
     font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 10px;
+    color: var(--text-muted);
 }
 
-.priority-high {
-    background: var(--priority-high);
+#importMessage:empty {
+    display: none;
 }
 
-.priority-medium {
-    background: var(--priority-medium);
+/* ========== 6. ADD TASK FORM ========== */
+
+.add-task {
+    margin-top: 15px;
 }
 
-.priority-low {
-    background: var(--priority-low);
+form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
+
+#taskTitle {
+    flex: 1;
+    min-width: 220px;
+}
+
+form button {
+    background: var(--primary);
+}
+
+/* ========== 7. BOARD AND COLUMNS ========== */
 
 .board {
     display: grid;
@@ -121,31 +193,56 @@ button:disabled {
     margin: 20px;
 }
 
-.todo, .in-progress, .done {
-    min-height: 300px;
+.todo,
+.in-progress,
+.done {
+    --accent: var(--primary);
+    min-height: 360px;
+    padding: 14px;
     background: var(--bg-column);
-    padding: 10px;
-    border-radius: 5px;
+    border-top: 4px solid var(--accent);
+    border-radius: 12px;
 }
 
-.todo h1, .in-progress h1, .done h1 {
-    padding: 10px;
-    font-size: 20px;
-    text-transform: uppercase;
-    border-bottom: 1px solid #63636370;
+.in-progress {
+    --accent: #f59e0b;
 }
+
+.done {
+    --accent: #22c55e;
+}
+
+.board h1 {
+    margin: 0 0 14px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.task-list:not(:has(.task-card))::after {
+    content: "No tasks here";
+    display: block;
+    padding: 32px 12px;
+    border: 2px dashed #cdd0e0;
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ========== 8. TASK CARDS ========== */
 
 .task-card {
-    background: var(--bg-card);
-    padding: 10px;
-    border-radius: 7px;
     margin: 10px 0;
+    padding: 10px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .task-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .task-meta {
@@ -156,39 +253,103 @@ button:disabled {
 }
 
 .task-title {
-    margin: 5px 0;
+    margin: 5px 0 10px;
     font-size: 20px;
-    font-weight:400;
-    color: #353a44;
-    margin-bottom: 10px;
+    font-weight: 400;
+    color: var(--text);
 }
 
 .task-card span {
-    font-size: 14px;
-    padding: 5px;
-    border-radius: 5px;
     display: inline-block;
+    padding: 5px;
+    font-size: 14px;
 }
 
+.task-card button {
+    height: 32px;
+    margin-right: 4px;
+    padding: 0 12px;
+}
+
+.leftButton {
+    background: var(--move-left);
+}
+
+.rightButton {
+    background: var(--move-right);
+}
+
+.deleteButton {
+    background: var(--delete);
+}
+
+/* ========== 9. PRIORITY LABELS ========== */
+
+.task-card .priority-high,
+.task-card .priority-medium,
+.task-card .priority-low {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.task-card .priority-high {
+    color: var(--priority-high);
+    background: var(--priority-high-bg);
+}
+
+.task-card .priority-medium {
+    color: var(--priority-medium);
+    background: var(--priority-medium-bg);
+}
+
+.task-card .priority-low {
+    color: var(--priority-low);
+    background: var(--priority-low-bg);
+}
+
+/* 10. RESPONSIVE (keep last) */
+
 @media (max-width: 700px) {
-    .board {
-        grid-template-columns: 1fr;
-    }
 
-    .add-task, form {
-        width: 100%;
-    }
-
+    .topbar,
+    .toolbar,
+    .import-section,
     form {
         flex-direction: column;
         align-items: stretch;
     }
 
-    form input, form select, form button {
+    .topbar {
+        gap: 12px;
+    }
+
+    .toolbar,
+    .search-section,
+    #searchInput,
+    .import-section,
+    #importTasks,
+    .add-task,
+    form,
+    form button {
         width: 100%;
+    }
+
+    #taskTitle {
+        flex: none;
         min-width: 0;
-        box-sizing: border-box;
-        margin: 0;
-        padding: 12px;
+    }
+
+    .board {
+        grid-template-columns: 1fr;
+    }
+
+    .todo,
+    .in-progress,
+    .done {
+        min-height: 0;
     }
 }

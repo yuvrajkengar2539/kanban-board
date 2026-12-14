@@ -1,11 +1,8 @@
 //tasks array
-const tasks = [];
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
 //statuses array for movement 
 const statuses = ["todo", "in-progress", "done"];
-
-
-
 
 
 const board = document.querySelector(".board");
@@ -32,23 +29,80 @@ const priorityInput = document.getElementById("priority");
 const dueDateInput = document.getElementById("dueDate");
 
 
+const importButton = document.getElementById("importTasks");
+const importMessage = document.getElementById("importMessage");
 
+const searchInput = document.getElementById("searchInput");
+
+
+
+
+//saveTasks func
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+async function importTasks() {
+
+    try {
+
+        importMessage.textContent = "Importing...";
+        importButton.disabled = true;
+
+        const response = await fetch("https://jsonplaceholder.typicode.com/todos?_limit=5");
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch tasks");
+        }
+
+        const data = await response.json();
+
+        const newTasks = data.map(item => ({
+            id: Date.now() + item.id,
+            title: item.title,
+            priority: "medium",
+            status: item.completed ? "done" : "todo",
+            dueDate: ""
+        }));
+
+        tasks.push(...newTasks);
+
+        saveTasks();
+        render();
+
+        importMessage.textContent = "Tasks imported successfully!";
+
+    } catch (error) {
+
+        importMessage.textContent = "Failed to import tasks. Please try again.";
+        console.error(error);
+
+    } finally {
+
+        importButton.disabled = false;
+
+    }
+}
+
+importButton.addEventListener("click", importTasks);
 
 //render func
-
 function render() {
     todoList.innerHTML = "";
     inProgressList.innerHTML = "";
     doneList.innerHTML = "";
 
+    const searchText = searchInput.value.toLowerCase();
+
+    const filteredTasks = tasks.filter(task =>
+        task.title.toLowerCase().includes(searchText)
+    );
 
     todoCount.textContent = tasks.filter(task => task.status === "todo").length;
-
     progressCount.textContent = tasks.filter(task => task.status === "in-progress").length;
-
     doneCount.textContent = tasks.filter(task => task.status === "done").length;
 
-    tasks.forEach(task => {
+    filteredTasks.forEach(task => {
         const card = document.createElement("div");
         card.classList.add("task-card");
 
@@ -61,7 +115,17 @@ function render() {
 
         const due = document.createElement("span");
         due.classList.add("due");
-        due.textContent = task.dueDate;
+
+        if (task.dueDate) {
+            const date = new Date(task.dueDate + "T00:00:00");
+
+            const formattedDate = date.toLocaleDateString("en-GB", {
+                day: "2-digit",
+                month: "short"
+            });
+
+            due.textContent = `Due ${formattedDate}`;
+        }
 
         const taskTitle = document.createElement("h2");
         taskTitle.classList.add("task-title");
@@ -73,7 +137,7 @@ function render() {
         leftButton.dataset.action = "left";
         leftButton.dataset.id = task.id;
         leftButton.disabled = task.status === "todo";
-        
+
 
         const rightButton = document.createElement("button");
         rightButton.classList.add("rightButton")
@@ -82,7 +146,7 @@ function render() {
         rightButton.dataset.id = task.id;
         rightButton.disabled = task.status === "done";
 
-        
+
         const deleteButton = document.createElement("button");
         deleteButton.classList.add("deleteButton");
         deleteButton.textContent = "Delete";
@@ -112,7 +176,7 @@ function render() {
 
 }
 
-
+// add task feature
 taskForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -135,6 +199,8 @@ taskForm.addEventListener("submit", function (event) {
 
     tasks.push(newTask);
 
+    saveTasks();
+
     render();
 
     taskForm.reset();
@@ -143,7 +209,7 @@ taskForm.addEventListener("submit", function (event) {
 
 
 
-
+//move and delete operations
 board.addEventListener("click", function (event) {
 
     const button = event.target.closest("button");
@@ -167,6 +233,7 @@ board.addEventListener("click", function (event) {
             tasks.splice(taskIndex, 1);
         }
 
+        saveTasks();
         render();
     }
 
@@ -197,6 +264,7 @@ board.addEventListener("click", function (event) {
 
         task.status = statuses[newIndex];
 
+        saveTasks();
         render();
     }
 
@@ -206,5 +274,6 @@ board.addEventListener("click", function (event) {
 
 render();
 
-
 console.log(tasks);
+
+searchInput.addEventListener("input", render);
