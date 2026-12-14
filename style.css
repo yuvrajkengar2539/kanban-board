@@ -238,7 +238,18 @@ form button {
     background: var(--bg-card);
     border-radius: var(--radius);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: grab;
 }
+.task-card button {
+    cursor: pointer;
+    user-select: none;
+}
+
+
+.task-card:active {
+    cursor: grabbing;
+}
+
 
 .task-card:hover {
     transform: translateY(-3px);
@@ -268,6 +279,7 @@ form button {
 .task-card button {
     height: 32px;
     margin-right: 4px;
+    margin-top: 4px;
     padding: 0 12px;
 }
 
@@ -338,13 +350,21 @@ form button {
         width: 100%;
     }
 
+    header {
+        padding: 15px;
+    }
+
     #taskTitle {
         flex: none;
         min-width: 0;
+        font-size: 18px;
+        overflow-wrap: anywhere;
     }
 
     .board {
         grid-template-columns: 1fr;
+        margin: 12px;
+        gap: 14px;
     }
 
     .todo,
@@ -352,4 +372,21 @@ form button {
     .done {
         min-height: 0;
     }
+}
+
+
+
+.drag-over {
+    background-color: #dbeafe;
+    border: 2px dashed #5145cd;
+    transition: 0.2s ease;
+}
+
+
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #5145cd;
+    outline-offset: 2px;
 }

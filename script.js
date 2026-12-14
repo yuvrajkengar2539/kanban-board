@@ -104,7 +104,17 @@ function render() {
 
     filteredTasks.forEach(task => {
         const card = document.createElement("div");
+        card.setAttribute("draggable", "true");
+
+        card.addEventListener("dragstart", function (event) {
+            if (event.target.closest("button")) {
+                event.preventDefault();
+                return;
+            }
+            event.dataTransfer.setData("text/plain", task.id)
+        });
         card.classList.add("task-card");
+
 
         const taskMeta = document.createElement("div");
         taskMeta.classList.add("task-meta");
@@ -132,6 +142,10 @@ function render() {
         taskTitle.textContent = task.title;
 
         const leftButton = document.createElement("button");
+        leftButton.setAttribute(
+            "aria-label",
+            `Move ${task.title} to previous column`
+        );
         leftButton.classList.add("leftButton");
         leftButton.textContent = "← Left";
         leftButton.dataset.action = "left";
@@ -140,6 +154,10 @@ function render() {
 
 
         const rightButton = document.createElement("button");
+        rightButton.setAttribute(
+            "aria-label",
+            `Move ${task.title} to next column`
+        );
         rightButton.classList.add("rightButton")
         rightButton.textContent = "Right →";
         rightButton.dataset.action = "right";
@@ -148,6 +166,10 @@ function render() {
 
 
         const deleteButton = document.createElement("button");
+        deleteButton.setAttribute(
+            "aria-label",
+            `Delete ${task.title}`
+        );
         deleteButton.classList.add("deleteButton");
         deleteButton.textContent = "Delete";
         deleteButton.dataset.action = "delete";
@@ -272,8 +294,60 @@ board.addEventListener("click", function (event) {
 });
 
 
+
+const columns = [
+    todoColumn,
+    inProgressColumn,
+    doneColumn
+];
+
+
+columns.forEach(column => {
+
+    column.addEventListener("dragover", function (event) {
+        event.preventDefault();
+
+        column.classList.add("drag-over");
+    });
+
+    column.addEventListener("dragleave", function () {
+        column.classList.remove("drag-over");
+    });
+
+    column.addEventListener("drop", function (event) {
+
+        event.preventDefault();
+
+        const taskId = event.dataTransfer.getData("text/plain");
+
+        const task = tasks.find(task => task.id == taskId);
+
+        if (!task) return;
+
+        task.status = column.dataset.status;
+
+        columns.forEach(col => {
+            col.classList.remove("drag-over");
+        });
+
+        column.addEventListener("dragenter", function (event) {
+            event.preventDefault();
+            column.classList.add("drag-over");
+        });
+
+        saveTasks();
+        render();
+
+    });
+
+});
+
+
 render();
 
 console.log(tasks);
 
 searchInput.addEventListener("input", render);
+
+
+
